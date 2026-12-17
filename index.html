@@ -307,12 +307,191 @@
         .pulse {
             animation: gentle-pulse 3s infinite ease-in-out;
         }
+    
+        /* ===== Árvore de Natal ===== */
+        .arvore-natal {
+            position: absolute;
+            left: 4.5rem;
+            top: 4.25rem;
+            height: 32vh;
+            width: auto;
+            z-index: 2;
+            pointer-events: none;
+            filter: drop-shadow(0 10px 18px rgba(0, 0, 0, 0.35));
+        }
+        .luz-arvore { animation: luz-arvore 1.5s ease-in-out infinite alternate; }
+        @keyframes luz-arvore { 0% { opacity: 0.25; } 100% { opacity: 1; } }
+        .aura-estrela { animation: aura-estrela 1.5s ease-in-out infinite alternate; }
+        @keyframes aura-estrela { 0% { opacity: 0.45; } 100% { opacity: 1; } }
+
+        /* ===== Pai Natal no trenó puxado por renas ===== */
+        .treno-pista {
+            position: absolute;
+            left: 0;
+            right: 0;
+            bottom: 7rem;
+            height: 9vh;
+            z-index: 2;
+            pointer-events: none;
+        }
+        .treno {
+            position: absolute;
+            left: 0;
+            bottom: 0;
+            width: calc(8vh * 560 / 110);
+            height: 8vh;
+            animation: treno-voo 12s linear infinite;
+        }
+        .treno svg {
+            display: block;
+            width: 100%;
+            height: 100%;
+            overflow: visible;
+            filter: drop-shadow(0 0 6px rgba(243, 229, 171, 0.55));
+            animation: treno-ondular 3s ease-in-out infinite;
+        }
+        @keyframes treno-voo {
+            0% { transform: translateX(-100%); }
+            85% { transform: translateX(100vw); }
+            100% { transform: translateX(100vw); }
+        }
+        @keyframes treno-ondular {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            25% { transform: translateY(-1.2vh) rotate(-1.5deg); }
+            75% { transform: translateY(0.6vh) rotate(1deg); }
+        }
+        .treno .silhueta { fill: #f3e5ab; }
+        .treno .redea, .treno .armacao, .treno .pernas path {
+            fill: none;
+            stroke: #f3e5ab;
+            stroke-width: 2;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+        .treno .armacao { stroke-width: 2.4; }
+        .treno .pernas path { stroke-width: 3.4; }
+        .treno .rena { animation: rena-galope 0.5s ease-in-out infinite; }
+        @keyframes rena-galope { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-3px); } }
+        .treno .pernas-a { animation: pernas-a 0.5s step-end infinite; }
+        .treno .pernas-b { animation: pernas-b 0.5s step-end infinite; }
+        @keyframes pernas-a { 0% { opacity: 1; } 50% { opacity: 0; } }
+        @keyframes pernas-b { 0% { opacity: 0; } 50% { opacity: 1; } }
+        .treno .faiscas circle { fill: #fff3c4; animation: faisca 1.5s ease-in-out infinite alternate; }
+        @keyframes faisca { 0% { opacity: 0.1; } 100% { opacity: 0.95; } }
+
+        @media (prefers-reduced-motion: reduce) {
+            .treno, .treno svg, .treno .rena, .treno .pernas-a, .treno .pernas-b,
+            .treno .faiscas circle, .luz-arvore, .aura-estrela { animation: none; }
+            .treno-pista { display: none; }
+        }
     </style>
 </head>
 <body>
 
     <canvas id="snow-canvas"></canvas>
     <div class="fairy-lights"></div>
+
+    <!-- Árvore de Natal -->
+    <svg class="arvore-natal" viewBox="0 0 260 345" aria-hidden="true">
+<defs><linearGradient id="pinho" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#2b8f5e"/><stop offset=".5" stop-color="#1a6b45"/><stop offset="1" stop-color="#0f4a30"/></linearGradient><radialGradient id="aura-estrela"><stop offset="0" stop-color="#ffe9a0" stop-opacity=".9"/><stop offset="1" stop-color="#ffe9a0" stop-opacity="0"/></radialGradient></defs>
+<ellipse cx="130" cy="336" rx="112" ry="9" fill="#000" fill-opacity=".25"/>
+<rect x="116" y="294" width="28" height="30" rx="3" fill="#5b3a26"/>
+<path d="M130 182 C98.0 235.1 34.0 288 2 300 Q23.3 312 44.7 300 Q66.0 312 87.3 300 Q108.7 312 130.0 300 Q151.3 312 172.7 300 Q194.0 312 215.3 300 Q236.7 312 258.0 300 C226.0 288 162.0 235.1 130 182 Z" fill="url(#pinho)"/>
+<path d="M130 128 C104.0 178.4 52.0 228 26 240 Q46.8 252 67.6 240 Q88.4 252 109.2 240 Q130.0 252 150.8 240 Q171.6 252 192.4 240 Q213.2 252 234.0 240 C208.0 228 156.0 178.4 130 128 Z" fill="url(#pinho)"/>
+<path d="M130 78 C110.5 121.7 71.5 163 52 175 Q71.5 187 91.0 175 Q110.5 187 130.0 175 Q149.5 187 169.0 175 Q188.5 187 208.0 175 C188.5 163 149.5 121.7 130 78 Z" fill="url(#pinho)"/>
+<path d="M130 40 C117.5 71.5 92.5 98 80 110 Q96.7 122 113.3 110 Q130.0 122 146.7 110 Q163.3 122 180.0 110 C167.5 98 142.5 71.5 130 40 Z" fill="url(#pinho)"/>
+<path d="M92 99 Q130 116 168 95" fill="none" stroke="#e9c75a" stroke-width="4.5" stroke-linecap="round" stroke-dasharray="0 9"/>
+<path d="M68 160 Q130 182 192 156" fill="none" stroke="#e9c75a" stroke-width="4.5" stroke-linecap="round" stroke-dasharray="0 9"/>
+<path d="M46 224 Q130 250 214 220" fill="none" stroke="#e9c75a" stroke-width="4.5" stroke-linecap="round" stroke-dasharray="0 9"/>
+<path d="M28 287 Q130 312 232 283" fill="none" stroke="#e9c75a" stroke-width="4.5" stroke-linecap="round" stroke-dasharray="0 9"/>
+<circle cx="112" cy="86" r="6" fill="#8b1e2e"/><ellipse cx="109.9" cy="83.7" rx="1.7" ry="1.2" fill="#fff" fill-opacity=".6"/>
+<circle cx="150" cy="80" r="5" fill="#d4af37"/><ellipse cx="148.2" cy="78.1" rx="1.4" ry="1.0" fill="#fff" fill-opacity=".6"/>
+<circle cx="96" cy="138" r="7" fill="#d4af37"/><ellipse cx="93.5" cy="135.3" rx="2.0" ry="1.4" fill="#fff" fill-opacity=".6"/>
+<circle cx="140" cy="148" r="7" fill="#8b1e2e"/><ellipse cx="137.6" cy="145.3" rx="2.0" ry="1.4" fill="#fff" fill-opacity=".6"/>
+<circle cx="174" cy="132" r="6" fill="#fefcf6"/><ellipse cx="171.9" cy="129.7" rx="1.7" ry="1.2" fill="#fff" fill-opacity=".6"/>
+<circle cx="78" cy="198" r="8" fill="#8b1e2e"/><ellipse cx="75.2" cy="195.0" rx="2.2" ry="1.6" fill="#fff" fill-opacity=".6"/>
+<circle cx="118" cy="208" r="7" fill="#d4af37"/><ellipse cx="115.5" cy="205.3" rx="2.0" ry="1.4" fill="#fff" fill-opacity=".6"/>
+<circle cx="160" cy="194" r="8" fill="#8b1e2e"/><ellipse cx="157.2" cy="191.0" rx="2.2" ry="1.6" fill="#fff" fill-opacity=".6"/>
+<circle cx="198" cy="210" r="6" fill="#d4af37"/><ellipse cx="195.9" cy="207.7" rx="1.7" ry="1.2" fill="#fff" fill-opacity=".6"/>
+<circle cx="58" cy="262" r="8" fill="#d4af37"/><ellipse cx="55.2" cy="259.0" rx="2.2" ry="1.6" fill="#fff" fill-opacity=".6"/>
+<circle cx="100" cy="274" r="8" fill="#8b1e2e"/><ellipse cx="97.2" cy="271.0" rx="2.2" ry="1.6" fill="#fff" fill-opacity=".6"/>
+<circle cx="146" cy="266" r="9" fill="#d4af37"/><ellipse cx="142.8" cy="262.6" rx="2.5" ry="1.8" fill="#fff" fill-opacity=".6"/>
+<circle cx="188" cy="278" r="8" fill="#8b1e2e"/><ellipse cx="185.2" cy="275.0" rx="2.2" ry="1.6" fill="#fff" fill-opacity=".6"/>
+<circle cx="222" cy="264" r="6" fill="#fefcf6"/><ellipse cx="219.9" cy="261.7" rx="1.7" ry="1.2" fill="#fff" fill-opacity=".6"/>
+<circle class="luz-arvore" style="animation-delay:-0.00s" cx="128" cy="64" r="3.2" fill="#fff3c4"/>
+<circle class="luz-arvore" style="animation-delay:-0.37s" cx="104" cy="112" r="3.2" fill="#fff3c4"/>
+<circle class="luz-arvore" style="animation-delay:-0.74s" cx="160" cy="116" r="3.2" fill="#fff3c4"/>
+<circle class="luz-arvore" style="animation-delay:-1.11s" cx="122" cy="170" r="3.2" fill="#fff3c4"/>
+<circle class="luz-arvore" style="animation-delay:-1.48s" cx="84" cy="172" r="3.2" fill="#fff3c4"/>
+<circle class="luz-arvore" style="animation-delay:-1.85s" cx="178" cy="176" r="3.2" fill="#fff3c4"/>
+<circle class="luz-arvore" style="animation-delay:-2.22s" cx="140" cy="230" r="3.2" fill="#fff3c4"/>
+<circle class="luz-arvore" style="animation-delay:-2.59s" cx="96" cy="236" r="3.2" fill="#fff3c4"/>
+<circle class="luz-arvore" style="animation-delay:-2.96s" cx="210" cy="240" r="3.2" fill="#fff3c4"/>
+<circle class="luz-arvore" style="animation-delay:-0.33s" cx="60" cy="242" r="3.2" fill="#fff3c4"/>
+<circle class="luz-arvore" style="animation-delay:-0.70s" cx="124" cy="290" r="3.2" fill="#fff3c4"/>
+<circle class="luz-arvore" style="animation-delay:-1.07s" cx="170" cy="292" r="3.2" fill="#fff3c4"/>
+<circle class="luz-arvore" style="animation-delay:-1.44s" cx="76" cy="296" r="3.2" fill="#fff3c4"/>
+<circle class="luz-arvore" style="animation-delay:-1.81s" cx="214" cy="300" r="3.2" fill="#fff3c4"/>
+<rect x="64" y="300" width="46" height="34" rx="3" fill="#8b1e2e"/><rect x="84" y="300" width="6" height="34" fill="#d4af37"/><rect x="64" y="314" width="46" height="6" fill="#d4af37"/>
+<ellipse cx="81" cy="297" rx="7" ry="4" fill="#d4af37"/><ellipse cx="93" cy="297" rx="7" ry="4" fill="#d4af37"/>
+<rect x="150" y="306" width="40" height="28" rx="3" fill="#d4af37"/><rect x="167" y="306" width="6" height="28" fill="#8b1e2e"/><rect x="150" y="317" width="40" height="6" fill="#8b1e2e"/>
+<rect x="112" y="318" width="34" height="18" rx="2" fill="#fefcf6"/><rect x="126" y="318" width="5" height="18" fill="#8b1e2e"/>
+<circle class="aura-estrela" cx="130" cy="26" r="30" fill="url(#aura-estrela)"/>
+<path d="M130.0,6.0 L135.0,19.1 L149.0,19.8 L138.1,28.6 L141.8,42.2 L130.0,34.5 L118.2,42.2 L121.9,28.6 L111.0,19.8 L125.0,19.1 Z" fill="#f5d76e" stroke="#d4af37" stroke-width="1.5" stroke-linejoin="round"/>
+</svg>
+
+    <!-- Pai Natal no trenó puxado por renas -->
+    <div class="treno-pista" aria-hidden="true"><div class="treno">
+<svg viewBox="0 0 560 110">
+<g class="faiscas"><circle style="animation-delay:-0.00s" cx="6" cy="70" r="1.6"/><circle style="animation-delay:-0.21s" cx="14" cy="62" r="2.2"/><circle style="animation-delay:-0.42s" cx="22" cy="74" r="1.8"/><circle style="animation-delay:-0.63s" cx="30" cy="66" r="2.6"/><circle style="animation-delay:-0.84s" cx="38" cy="78" r="2"/><circle style="animation-delay:-1.05s" cx="12" cy="80" r="1.4"/><circle style="animation-delay:-1.26s" cx="26" cy="56" r="1.5"/></g>
+<g class="silhueta">
+<path class="redea" d="M134 54 C 170 50 200 62 240 60 C 280 58 300 56 330 60 C 370 64 400 56 430 58 C 460 60 480 52 505 56"/>
+<path d="M66 58 C58 42 68 28 82 30 C96 32 100 46 95 58 Z"/><path d="M76 31 L72 23 L80 26 L86 22 L84 31 Z"/>
+<path d="M92 72 C90 58 96 48 110 48 C122 48 128 58 126 72 Z"/>
+<circle cx="112" cy="40" r="9"/>
+<path d="M121 35 C122 25 115 18 106 19 C99 20 94 26 91 33 L96 35 C99 29 102 29 104 35 Z"/><circle cx="91" cy="35" r="4.8"/><rect x="100" y="32" width="24" height="6" rx="3"/>
+<path d="M104 42 C102 58 118 63 127 46 L121 43 Z"/>
+<path class="redea" style="stroke-width:5" d="M118 58 L134 54"/>
+<path d="M48 52 C46 64 48 80 62 82 L140 82 C152 82 158 74 161 62 L151 62 C149 70 143 72 134 72 L84 72 C74 72 70 66 70 56 L70 48 C70 44 62 42 56 44 C52 45 49 48 48 52 Z"/>
+<path class="redea" style="stroke-width:4" d="M42 94 L150 94 C162 94 169 88 169 80 C169 73 162 71 158 76 M70 82 L70 94 M132 82 L132 94"/>
+<g transform="translate(178 22)"><g class="rena" style="animation-delay:-0.000s">
+  <ellipse cx="46" cy="41" rx="24" ry="10.5"/>
+  <path d="M58 38 L70 20 L80 22 L69 46 Z"/>
+  <path d="M70 21 C72 15 80 13 85 16 L95 22 C97 24 96 27 93 27 L83 27 C78 27 73 25 70 21 Z"/>
+  <path d="M74 17 L67 12 L77 15 Z"/>
+  <path d="M24 36 L15 31 L22 42 Z"/>
+  <path class="armacao" d="M77 15 C75 9 72 6 68 2 M73 8 L76 2 M71 5 L65 5 M81 15 C81 9 83 5 87 1 M82 8 L88 7"/>
+  <g class="pernas pernas-a" style="animation-delay:-0.000s"><path d="M62 46 L74 57 L80 59 M57 48 L67 61 L72 66 M30 46 L18 55 L12 55 M35 48 L25 61 L20 66"/></g>
+  <g class="pernas pernas-b" style="animation-delay:-0.000s"><path d="M62 46 L64 58 L58 64 M57 48 L58 60 L53 66 M30 46 L36 57 L43 61 M35 48 L39 60 L45 64"/></g>
+</g></g><g transform="translate(265 16)"><g class="rena" style="animation-delay:-0.125s">
+  <ellipse cx="46" cy="41" rx="24" ry="10.5"/>
+  <path d="M58 38 L70 20 L80 22 L69 46 Z"/>
+  <path d="M70 21 C72 15 80 13 85 16 L95 22 C97 24 96 27 93 27 L83 27 C78 27 73 25 70 21 Z"/>
+  <path d="M74 17 L67 12 L77 15 Z"/>
+  <path d="M24 36 L15 31 L22 42 Z"/>
+  <path class="armacao" d="M77 15 C75 9 72 6 68 2 M73 8 L76 2 M71 5 L65 5 M81 15 C81 9 83 5 87 1 M82 8 L88 7"/>
+  <g class="pernas pernas-a" style="animation-delay:-0.125s"><path d="M62 46 L74 57 L80 59 M57 48 L67 61 L72 66 M30 46 L18 55 L12 55 M35 48 L25 61 L20 66"/></g>
+  <g class="pernas pernas-b" style="animation-delay:-0.125s"><path d="M62 46 L64 58 L58 64 M57 48 L58 60 L53 66 M30 46 L36 57 L43 61 M35 48 L39 60 L45 64"/></g>
+</g></g><g transform="translate(352 22)"><g class="rena" style="animation-delay:-0.250s">
+  <ellipse cx="46" cy="41" rx="24" ry="10.5"/>
+  <path d="M58 38 L70 20 L80 22 L69 46 Z"/>
+  <path d="M70 21 C72 15 80 13 85 16 L95 22 C97 24 96 27 93 27 L83 27 C78 27 73 25 70 21 Z"/>
+  <path d="M74 17 L67 12 L77 15 Z"/>
+  <path d="M24 36 L15 31 L22 42 Z"/>
+  <path class="armacao" d="M77 15 C75 9 72 6 68 2 M73 8 L76 2 M71 5 L65 5 M81 15 C81 9 83 5 87 1 M82 8 L88 7"/>
+  <g class="pernas pernas-a" style="animation-delay:-0.250s"><path d="M62 46 L74 57 L80 59 M57 48 L67 61 L72 66 M30 46 L18 55 L12 55 M35 48 L25 61 L20 66"/></g>
+  <g class="pernas pernas-b" style="animation-delay:-0.250s"><path d="M62 46 L64 58 L58 64 M57 48 L58 60 L53 66 M30 46 L36 57 L43 61 M35 48 L39 60 L45 64"/></g>
+</g></g><g transform="translate(439 16)"><g class="rena" style="animation-delay:-0.375s">
+  <ellipse cx="46" cy="41" rx="24" ry="10.5"/>
+  <path d="M58 38 L70 20 L80 22 L69 46 Z"/>
+  <path d="M70 21 C72 15 80 13 85 16 L95 22 C97 24 96 27 93 27 L83 27 C78 27 73 25 70 21 Z"/>
+  <path d="M74 17 L67 12 L77 15 Z"/>
+  <path d="M24 36 L15 31 L22 42 Z"/>
+  <path class="armacao" d="M77 15 C75 9 72 6 68 2 M73 8 L76 2 M71 5 L65 5 M81 15 C81 9 83 5 87 1 M82 8 L88 7"/>
+  <g class="pernas pernas-a" style="animation-delay:-0.375s"><path d="M62 46 L74 57 L80 59 M57 48 L67 61 L72 66 M30 46 L18 55 L12 55 M35 48 L25 61 L20 66"/></g>
+  <g class="pernas pernas-b" style="animation-delay:-0.375s"><path d="M62 46 L64 58 L58 64 M57 48 L58 60 L53 66 M30 46 L36 57 L43 61 M35 48 L39 60 L45 64"/></g>
+</g></g>
+</g></svg></div></div>
 
     <div class="wrapper">
         <!-- Cabeçalho -->
