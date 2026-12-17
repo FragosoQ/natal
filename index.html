@@ -12,17 +12,7 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 
     <style>
-        :root {
-            --bg-dark: #0b1922;
-            --bg-forest: #0d88ec;
-            --bg-card: rgba(255, 253, 245, 0.96);
-            --gold: #d4af37;
-            --gold-light: #f3e5ab;
-            --berry: #8b1e2e;
-            --berry-dark: #66101c;
-            --text-dark: #1e2d24;
-            --text-light: #fefcf6;
-        }
+        /* Cores: bg-dark #0b1922, bg-forest #0d88ec, bg-card rgba(255, 253, 245, 0.96), gold #d4af37, gold-light #f3e5ab, berry #8b1e2e, berry-dark #66101c, text-dark #1e2d24, text-light #fefcf6 */
 
         * {
             box-sizing: border-box;
@@ -32,8 +22,9 @@
 
         body {
             font-family: 'Montserrat', sans-serif;
-            background: radial-gradient(circle at center, var(--bg-forest) 0%, var(--bg-dark) 100%);
-            color: var(--text-light);
+            background-color: #0b1922;
+            background: radial-gradient(circle at center, #0d88ec 0%, #0b1922 100%);
+            color: #fefcf6;
             height: 100vh;
             width: 100vw;
             overflow: hidden;
@@ -69,8 +60,8 @@
         }
 
         @keyframes twinkle {
-            0% { opacity: 0.6; filter: drop-shadow(0 0 1px #fff3a8); }
-            100% { opacity: 0.95; filter: drop-shadow(0 0 6px #ffd700); }
+            0% { opacity: 0.6; -webkit-filter: drop-shadow(0 0 1px #fff3a8); filter: drop-shadow(0 0 1px #fff3a8); }
+            100% { opacity: 0.95; -webkit-filter: drop-shadow(0 0 6px #ffd700); filter: drop-shadow(0 0 6px #ffd700); }
         }
 
         .decor-corner {
@@ -81,8 +72,8 @@
             z-index: 2;
             opacity: 0.85;
         }
-        .top-left { top: 0; left: 0; border-top: 4px solid var(--gold); border-left: 4px solid var(--gold); border-radius: 10px 0 0 0; margin: 15px; }
-        .top-right { top: 0; right: 0; border-top: 4px solid var(--gold); border-right: 4px solid var(--gold); border-radius: 0 10px 0 0; margin: 15px; }
+        .top-left { top: 0; left: 0; border-top: 4px solid #d4af37; border-left: 4px solid #d4af37; border-radius: 10px 0 0 0; margin: 15px; }
+        .top-right { top: 0; right: 0; border-top: 4px solid #d4af37; border-right: 4px solid #d4af37; border-radius: 0 10px 0 0; margin: 15px; }
 
         /* Container Principal */
         .wrapper {
@@ -106,7 +97,7 @@
             font-family: 'Cinzel', serif;
             font-size: 0.9rem;
             letter-spacing: 3px;
-            color: var(--gold);
+            color: #d4af37;
             text-transform: uppercase;
             margin-bottom: 0.4rem;
             display: inline-block;
@@ -124,7 +115,7 @@
         }
 
         h1 span {
-            color: var(--gold-light);
+            color: #f3e5ab;
         }
 
         .subtitle {
@@ -135,34 +126,49 @@
             display: flex;
             align-items: center;
             justify-content: center;
-            gap: 12px;
         }
 
         .subtitle i {
-            color: var(--gold);
+            color: #d4af37;
             font-size: 0.9rem;
         }
 
         .partner-logo {
             display: block;
-            width: min(960px, 40vw);
+            width: 40vw;
+            max-width: 960px;
             height: auto;
             margin: 2.2rem auto 0;
         }
 
         /* Grelha de Atividades (Formato Relaxado / Cards Orgânicos) */
         .timeline-container {
-            display: grid;
-            grid-template-columns: repeat(4, 1fr);
-            gap: 1.8rem;
+            display: -webkit-box;
+            display: -webkit-flex;
+            display: flex;
+            -webkit-box-align: stretch;
+            -webkit-align-items: stretch;
+            align-items: stretch;
             margin: auto 0;
         }
 
+        .timeline-container > .activity-card {
+            -webkit-box-flex: 1;
+            -webkit-flex: 1 1 0;
+            flex: 1 1 0;
+            min-width: 0;
+            margin-right: 1.8rem;
+        }
+
+        .timeline-container > .activity-card:last-child {
+            margin-right: 0;
+        }
+
         .activity-card {
-            background: var(--bg-card);
+            background: rgba(255, 253, 245, 0.96);
             border-radius: 18px;
             padding: 1.8rem 1.4rem;
-            color: var(--text-dark);
+            color: #1e2d24;
             box-shadow: 0 15px 35px rgba(0, 0, 0, 0.35), inset 0 0 0 2px rgba(212, 175, 55, 0.25);
             position: relative;
             overflow: hidden;
@@ -179,12 +185,12 @@
             left: 0;
             width: 100%;
             height: 6px;
-            background: linear-gradient(90deg, var(--gold), var(--berry), var(--gold));
+            background: linear-gradient(90deg, #d4af37, #8b1e2e, #d4af37);
         }
 
         /* Selo do Momento / Tempo Natural */
         .time-tag {
-            background-color: var(--berry);
+            background-color: #8b1e2e;
             color: #fff;
             font-family: 'Montserrat', sans-serif;
             font-weight: 700;
@@ -198,7 +204,6 @@
             box-shadow: 0 4px 10px rgba(139, 30, 46, 0.25);
             display: flex;
             align-items: center;
-            gap: 6px;
         }
 
         .time-tag i {
@@ -208,7 +213,7 @@
         /* Ícone principal ilustrativo */
         .card-icon {
             font-size: 2.2rem;
-            color: var(--berry);
+            color: #8b1e2e;
             margin-bottom: 0.8rem;
             background: rgba(139, 30, 46, 0.08);
             width: 65px;
@@ -224,7 +229,7 @@
             font-family: 'Playfair Display', serif;
             font-size: 1.45rem;
             font-weight: 700;
-            color: var(--berry-dark);
+            color: #66101c;
             margin-bottom: 0.6rem;
             line-height: 1.25;
         }
@@ -240,13 +245,12 @@
         .card-highlight {
             font-size: 0.85rem;
             font-weight: 600;
-            color: var(--berry);
+            color: #8b1e2e;
             margin-top: 1rem;
             border-top: 1px dashed rgba(139, 30, 46, 0.2);
             padding-top: 0.8rem;
             display: flex;
             align-items: center;
-            gap: 6px;
         }
 
         /* Rodapé dinâmico */
@@ -263,10 +267,9 @@
             font-family: 'Playfair Display', serif;
             font-style: italic;
             font-size: 1.15rem;
-            color: var(--gold-light);
+            color: #f3e5ab;
             display: flex;
             align-items: center;
-            gap: 10px;
         }
 
         .footer-ticker {
@@ -285,7 +288,6 @@
             color: #fff;
             display: flex;
             align-items: center;
-            gap: 8px;
             background: rgba(11, 34, 22, 0.6);
             padding: 6px 16px;
             border-radius: 25px;
@@ -293,7 +295,7 @@
         }
 
         .live-clock span {
-            color: var(--gold);
+            color: #d4af37;
             font-weight: bold;
         }
 
@@ -314,10 +316,10 @@
             left: 4.5rem;
             top: 4.25rem;
             height: 32vh;
-            width: auto;
+            width: 24.12vh;
             z-index: 2;
             pointer-events: none;
-            filter: drop-shadow(0 10px 18px rgba(0, 0, 0, 0.35));
+            -webkit-filter: drop-shadow(0 10px 18px rgba(0, 0, 0, 0.35)); filter: drop-shadow(0 10px 18px rgba(0, 0, 0, 0.35));
         }
         .luz-arvore { animation: luz-arvore 1.5s ease-in-out infinite alternate; }
         @keyframes luz-arvore { 0% { opacity: 0.25; } 100% { opacity: 1; } }
@@ -338,7 +340,7 @@
             position: absolute;
             left: 0;
             bottom: 0;
-            width: calc(8vh * 560 / 110);
+            width: 40.73vh;
             height: 8vh;
             animation: treno-voo 12s linear infinite;
         }
@@ -347,7 +349,7 @@
             width: 100%;
             height: 100%;
             overflow: visible;
-            filter: drop-shadow(0 0 6px rgba(243, 229, 171, 0.55));
+            -webkit-filter: drop-shadow(0 0 6px rgba(243, 229, 171, 0.55)); filter: drop-shadow(0 0 6px rgba(243, 229, 171, 0.55));
             animation: treno-ondular 3s ease-in-out infinite;
         }
         @keyframes treno-voo {
@@ -384,6 +386,12 @@
             .treno .faiscas circle, .luz-arvore, .aura-estrela { animation: none; }
             .treno-pista { display: none; }
         }
+        .subtitle > * + * { margin-left: 12px; }
+        .time-tag i { margin-right: 6px; }
+        .card-highlight i { margin-right: 6px; }
+        .footer-message i { margin-right: 10px; }
+        .live-clock i { margin-right: 8px; }
+        .fa-solid, .fa-regular { display: inline-block; }
     </style>
 </head>
 <body>
@@ -551,10 +559,10 @@
 
             <!-- Momento 3: Visita do Pai Natal -->
             <div class="activity-card pulse">
-                <div class="time-tag" style="background-color: var(--berry-dark);">
+                <div class="time-tag" style="background-color: #66101c;">
                     <i class="fa-solid fa-gift"></i> Por volta das 16h00
                 </div>
-                <div class="card-icon" style="color: var(--berry);">
+                <div class="card-icon" style="color: #8b1e2e;">
                     <i class="fa-solid fa-santa-claus"></i>
                     <!-- Caso não carregue o ícone custom: -->
                     <i class="fa-solid fa-candy-cane"></i>
@@ -590,7 +598,7 @@
         <!-- Rodapé da TV -->
         <footer>
             <div class="footer-message">
-                <i class="fa-solid fa-holly-berry" style="color: var(--gold);"></i>
+                <i class="fa-solid fa-holly-berry" style="color: #d4af37;"></i>
                 <span id="ticker-msg">Obrigado por fazeres parte da nossa equipa. Boas Festas!</span>
             </div>
             
@@ -607,9 +615,10 @@
 
     <!-- Script para Neve Dinâmica e Relógio Vivo -->
     <script>
+    (function () {
         // --- Sistema de Neve no Fundo ---
-        const canvas = document.getElementById('snow-canvas');
-        const ctx = canvas.getContext('2d');
+        var canvas = document.getElementById('snow-canvas');
+        var ctx = canvas.getContext('2d');
 
         function resizeCanvas() {
             canvas.width = window.innerWidth;
@@ -618,10 +627,11 @@
         window.addEventListener('resize', resizeCanvas);
         resizeCanvas();
 
-        const flakes = [];
-        const maxFlakes = 75; // Leve para não sobrecarregar TVs
+        var flakes = [];
+        var maxFlakes = 75; // Leve para não sobrecarregar TVs
+        var i;
 
-        for (let i = 0; i < maxFlakes; i++) {
+        for (i = 0; i < maxFlakes; i++) {
             flakes.push({
                 x: Math.random() * canvas.width,
                 y: Math.random() * canvas.height,
@@ -632,12 +642,15 @@
             });
         }
 
+        var pedirFrame = window.requestAnimationFrame || window.webkitRequestAnimationFrame ||
+            function (cb) { return setTimeout(cb, 16); };
+
         function drawSnow() {
             ctx.clearRect(0, 0, canvas.width, canvas.height);
             ctx.fillStyle = "rgba(255, 255, 255, 0.75)";
             ctx.beginPath();
-            for (let i = 0; i < maxFlakes; i++) {
-                const f = flakes[i];
+            for (var j = 0; j < maxFlakes; j++) {
+                var f = flakes[j];
                 ctx.moveTo(f.x, f.y);
                 ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2, true);
 
@@ -646,44 +659,46 @@
                 f.x += Math.sin(f.d) * 0.4;
 
                 if (f.y > canvas.height) {
-                    flakes[i] = { x: Math.random() * canvas.width, y: -10, r: f.r, d: f.d, speed: f.speed, opacity: f.opacity };
+                    flakes[j] = { x: Math.random() * canvas.width, y: -10, r: f.r, d: f.d, speed: f.speed, opacity: f.opacity };
                 }
             }
             ctx.fill();
-            requestAnimationFrame(drawSnow);
+            pedirFrame(drawSnow);
         }
         drawSnow();
 
         // --- Relógio Digital em Tempo Real ---
+        function doisDigitos(n) {
+            return (n < 10 ? '0' : '') + n;
+        }
         function updateClock() {
-            const now = new Date();
-            const hours = String(now.getHours()).padStart(2, '0');
-            const minutes = String(now.getMinutes()).padStart(2, '0');
-            const seconds = String(now.getSeconds()).padStart(2, '0');
-            document.getElementById('live-time').textContent = `${hours}:${minutes}:${seconds}`;
+            var now = new Date();
+            document.getElementById('live-time').textContent =
+                doisDigitos(now.getHours()) + ':' + doisDigitos(now.getMinutes()) + ':' + doisDigitos(now.getSeconds());
         }
         setInterval(updateClock, 1000);
         updateClock();
 
         // --- Mensagens Rotativas de Natal no Rodapé ---
-        const messages = [
-            "Obrigado por fazeres parte da nossa equipa. Boas Festas! 🎄",
-            "Aproveita o dia, conversa, canta e diverte-te connosco! ✨",
-            "Feliz Natal a todos e um excelente ano novo em família! ❄️",
-            "Celebremos juntos tudo o que conquistámos este ano! 🥂",
-            "Hoje o dia é vosso: boa comida, boa música e grande companhia! 🎅"
+        var messages = [
+            "Obrigado por fazeres parte da nossa equipa. Boas Festas! \ud83c\udf84",
+            "Aproveita o dia, conversa, canta e diverte-te connosco! \u2728",
+            "Feliz Natal a todos e um excelente ano novo em família! \u2744\ufe0f",
+            "Celebremos juntos tudo o que conquistámos este ano! \ud83e\udd42",
+            "Hoje o dia é vosso: boa comida, boa música e grande companhia! \ud83c\udf85"
         ];
-        let msgIndex = 0;
-        const tickerEl = document.getElementById('ticker-msg');
+        var msgIndex = 0;
+        var tickerEl = document.getElementById('ticker-msg');
 
-        setInterval(() => {
+        setInterval(function () {
             msgIndex = (msgIndex + 1) % messages.length;
             tickerEl.style.opacity = '0';
-            setTimeout(() => {
+            setTimeout(function () {
                 tickerEl.innerHTML = messages[msgIndex];
                 tickerEl.style.opacity = '1';
             }, 600);
         }, 12000);
+    })();
     </script>
 </body>
 </html>
