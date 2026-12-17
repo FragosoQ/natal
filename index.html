@@ -90,7 +90,7 @@
         /* Cabeçalho */
         header {
             text-align: center;
-            margin-bottom: 0.5rem;
+            margin-bottom: 0;
         }
 
         .festive-badge {
@@ -138,7 +138,7 @@
             width: 40vw;
             max-width: 960px;
             height: auto;
-            margin: 2.2rem auto 0;
+            margin: 0 auto;
         }
 
         /* Grelha de Atividades (Formato Relaxado / Cards Orgânicos) */
@@ -149,7 +149,7 @@
             -webkit-box-align: stretch;
             -webkit-align-items: stretch;
             align-items: stretch;
-            margin: auto 0;
+            margin: 0;
         }
 
         .timeline-container > .activity-card {
@@ -392,6 +392,27 @@
         .footer-message i { margin-right: 10px; }
         .live-clock i { margin-right: 8px; }
         .fa-solid, .fa-regular { display: inline-block; }
+
+        /* Zona do logótipo: ocupa metade do espaço livre e centra o logótipo na vertical */
+        .logo-zona {
+            -webkit-box-flex: 1;
+            -webkit-flex: 1 1 auto;
+            flex: 1 1 auto;
+            display: -webkit-box;
+            display: -webkit-flex;
+            display: flex;
+            -webkit-box-align: center;
+            -webkit-align-items: center;
+            align-items: center;
+            -webkit-box-pack: center;
+            -webkit-justify-content: center;
+            justify-content: center;
+        }
+        .espaco-inferior {
+            -webkit-box-flex: 1;
+            -webkit-flex: 1 1 auto;
+            flex: 1 1 auto;
+        }
     </style>
 </head>
 <body>
@@ -513,12 +534,16 @@
                 <span>Um dia para celebrar, rir e partilhar</span>
                 <i class="fa-solid fa-holly-berry"></i>
             </div>
+        </header>
+
+        <!-- Logótipo centrado entre o subtítulo e os cartões -->
+        <div class="logo-zona">
             <img
                 class="partner-logo"
                 src="https://res.cloudinary.com/dlkkjtgvy/image/upload/v1780388780/somengil_logo_white_ofh0xi.png"
                 alt="Somengil"
             >
-        </header>
+        </div>
 
         <!-- Programação descontraída em 4 grandes atos -->
         <main class="timeline-container">
@@ -594,6 +619,7 @@
             </div>
 
         </main>
+        <div class="espaco-inferior"></div>
 
         <!-- Rodapé da TV -->
         <footer>
